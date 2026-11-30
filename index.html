@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل سنة وأنت طيب يا بابا 🎂</title>
+<meta name="description" content="تهنئة عيد ميلاد لأحسن أب في الدنيا">
+<meta name="theme-color" content="#1a0f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;background:#140b2b;color:#fff;overflow-x:hidden;line-height:1.7}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 20%,#7b3fa8 0,#3a1b63 45%,#140b2b 100%);position:relative}
+.hero h1{font-size:clamp(2.2rem,9vw,4.6rem);font-weight:900;line-height:1.3;background:linear-gradient(90deg,#ffd76a,#ff8fb1,#ffd76a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop 1.2s both}
+.hero p{font-size:clamp(1.1rem,4vw,1.6rem);margin-top:14px;opacity:.92;animation:pop 1.2s .3s both}
+.hero .cake{font-size:clamp(4rem,18vw,7rem);animation:bob 2.4s ease-in-out infinite;margin-bottom:8px}
+.btn{margin-top:30px;display:inline-block;background:linear-gradient(135deg,#ffcf4d,#ff7ba5);color:#2a1245;font-weight:900;font-size:1.15rem;border:0;border-radius:999px;padding:14px 34px;cursor:pointer;text-decoration:none;box-shadow:0 10px 30px #0006;font-family:inherit;transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.hint{margin-top:34px;font-size:.95rem;opacity:.7;animation:bob 2s infinite}
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;position:relative}
+.scene:nth-of-type(odd){background:linear-gradient(180deg,#140b2b,#25134a)}
+.scene:nth-of-type(even){background:linear-gradient(180deg,#25134a,#140b2b)}
+.card{width:min(94vw,calc(62svh*0.5625),420px);border-radius:26px;overflow:hidden;box-shadow:0 20px 60px #000a,0 0 0 1px #ffffff22;transform:translateY(40px) scale(.97);opacity:0;transition:all .9s cubic-bezier(.2,.8,.2,1);background:#000}
+.scene.in .card{transform:none;opacity:1}
+.card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.cap{width:min(94vw,420px);margin-top:18px;background:#ffffff14;backdrop-filter:blur(8px);border:1px solid #ffffff22;border-radius:22px;padding:16px 20px;font-size:clamp(1.05rem,4.4vw,1.3rem);font-weight:700;text-align:center;opacity:0;transform:translateY(20px);transition:all .9s .25s}
+.scene.in .cap{opacity:1;transform:none}
+.play{margin-top:12px;background:#ffffff1c;color:#ffd76a;border:1px solid #ffd76a66;border-radius:999px;padding:8px 20px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.play.on{background:#ffd76a;color:#2a1245}
+.num{position:absolute;top:14px;inset-inline-start:16px;font-size:.9rem;opacity:.5}
+.candle{min-height:80svh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 16px;background:radial-gradient(circle at 50% 40%,#5a2a82,#140b2b 70%)}
+.candle h2{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:900;margin-bottom:10px}
+.cakebox{font-size:7rem;position:relative;margin:10px 0}
+.flames{display:flex;gap:26px;justify-content:center;font-size:2.2rem;height:50px}
+.flames span{animation:flick .5s infinite alternate;transition:opacity .5s,transform .5s}
+.flames span:nth-child(2){animation-delay:.15s}.flames span:nth-child(3){animation-delay:.3s}
+.out .flames span{opacity:0;transform:translateY(-20px) scale(.2)}
+.wish{margin-top:14px;font-size:1.3rem;min-height:2em;color:#ffd76a;font-weight:700}
+.video{padding:50px 16px;text-align:center;background:#140b2b}
+.video h2{font-size:1.8rem;margin-bottom:18px;font-weight:900}
+video{width:min(94vw,360px);border-radius:22px;box-shadow:0 20px 60px #000a;background:#000}
+.final{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 30%,#d44a7c 0,#5a1f6b 45%,#140b2b 100%)}
+.final .heart{font-size:7rem;animation:beat 1s infinite}
+.final h2{font-size:clamp(2rem,8vw,3.6rem);font-weight:900;margin:12px 0}
+.final p{font-size:1.4rem;color:#ffe29a;font-weight:700}
+.wrapper-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes flick{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.15) rotate(4deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header class="hero">
+  <div class="cake">🎂</div>
+  <h1>كل سنة وأنت طيب<br>يا بابا</h1>
+  <p>قصة صغيرة لأحسن أب في الدنيا</p>
+  <a class="btn" href="#s1" id="start">يلا نبدأ 🎉</a>
+  <div class="hint">⬇ اسحب لتحت</div>
+</header>
+<main id="scenes"></main>
+<section class="candle" id="candle">
+  <h2>اطفي الشموع وتمنى أمنية 🕯️</h2>
+  <div class="flames" id="flames"><span>🔥</span><span>🔥</span><span>🔥</span></div>
+  <div class="cakebox">🍰</div>
+  <button class="btn" id="blow">انفخ الشموع 💨</button>
+  <div class="wish" id="wish"></div>
+</section>
+<section class="final">
+  <div class="heart">❤️</div>
+  <h2>بحبك يا بابا</h2>
+  <p>من ابنك مالك</p>
+  <div class="wrapper-btns"><button class="btn" id="again">🎆 ألعاب نارية</button></div>
+</section>
+<script src="data1.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="data4.js"></script><script src="data5.js"></script><script src="data6.js"></script><script src="data7.js"></script><script src="data8.js"></script>
+<script>
+const S=[
+ ["النهارده يوم مش عادي. النهارده عيد ميلاد أحسن أب في الدنيا، بابا!"],
+ ["ده مهندس مدني، بيبني عمارات من الصبح، وبيبني فينا كل يوم حاجة أحلى."],
+ ["وبعد الشغل؟ على الجيم علطول. بيشيل الحديد كأنه ريشة، ماشاء الله عليه."],
+ ["وبيلف علشانا في كل حتة، ومابيتعبش ولا بيشتكي."],
+ ["وأنا؟ جاي النهارده بتورتة، وقلبي مليان شكر. شكراً يا بابا إنك دايماً سندي."],
+ ["يلا نطفي الشموع، وتتمنى أمنية حلوة. هييييه! كل سنة وأنت طيب يا بابا!"],
+ ["ربنا يديك الصحة وطولة العمر، ويفرحك دايماً زي ما بتفرحنا."],
+ ["بحبك يا بابا. من ابنك مالك."]
+];
+const order=['a','b','c','d','c','b'];
+const D=window.D||{};
+const root=document.getElementById('scenes');
+let cur=null;
+S.forEach((s,i)=>{
+  const n=i+1,el=document.createElement('section');
+  el.className='scene';el.id='s'+n;
+  el.innerHTML=`<span class="num">${n} / 8</span><div class="card"><img alt="مشهد ${n}" src="${D['s'+n+'a']||''}"></div><div class="cap">${s[0]}</div><button class="play">🔊 اسمع</button><audio preload="none"></audio>`;
+  root.appendChild(el);
+  
+  const img=el.querySelector('img'),au=el.querySelector('audio'),btn=el.querySelector('.play');
+  let t=null,f=0;
+  const start=()=>{if(t)return;t=setInterval(()=>{f=(f+1)%order.length;img.src=D['s'+n+order[f]]},220)};
+  const stop=()=>{clearInterval(t);t=null};
+  new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){el.classList.add('in');start()}else stop()})},{threshold:.35}).observe(el);
+  btn.onclick=()=>{
+    if(!au.src)au.src=D['a'+n];
+    if(cur&&cur!==au){cur.pause();document.querySelectorAll('.play').forEach(b=>b.classList.remove('on'))}
+    if(au.paused){au.play();cur=au;btn.classList.add('on');btn.textContent='⏸ إيقاف'}else{au.pause();btn.classList.remove('on');btn.textContent='🔊 اسمع'}
+  };
+  au.onended=()=>{btn.classList.remove('on');btn.textContent='🔊 اسمع'};
+});
+// confetti & fireworks
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+let ps=[];
+const cols=['#ffd76a','#ff8fb1','#6fd3ff','#9dff9d','#fff','#c59bff'];
+function burst(x,y,n=90,power=9){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*power+2;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.18,s:Math.random()*6+3,c:cols[i%cols.length],l:90+Math.random()*60,r:Math.random()*6})}}
+function rain(n=120){for(let i=0;i<n;i++)ps.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:Math.random()*2-1,vy:Math.random()*3+2,g:.02,s:Math.random()*7+4,c:cols[i%cols.length],l:260,r:Math.random()*6})}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l--;p.r+=.2;cx.save();cx.globalAlpha=Math.min(1,p.l/40);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()}requestAnimationFrame(loop)}loop();
+setTimeout(()=>rain(140),600);
+const m=location.search.match(/only=(\w+)/);if(m){document.querySelectorAll('header,main>section,body>section').forEach(e=>{if(e.id!==m[1])e.style.display='none'})}
+if(location.search.includes('force'))document.querySelectorAll('.scene').forEach(e=>e.classList.add('in'));
+document.getElementById('start').addEventListener('click',()=>burst(innerWidth/2,innerHeight/2,120));
+const wishes=['ربنا يديك الصحة وطولة العمر 🤍','تتحقق كل أمنياتك يا بابا ✨','فرحة دايمة في قلبك 🎉','كل سنة وأنت أجمل أب في الدنيا 💛'];
+document.getElementById('blow').onclick=()=>{
+  document.getElementById('candle').classList.add('out');
+  document.getElementById('wish').textContent=wishes[Math.floor(Math.random()*wishes.length)];
+  burst(innerWidth/2,innerHeight*.45,160,10);rain(80);
+};
+document.getElementById('again').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,100,10),i*250)};
+new IntersectionObserver(e=>{if(e[0].isIntersecting){for(let i=0;i<4;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,100,10),i*300)}},{threshold:.6}).observe(document.querySelector('.final'));
+</script>
+</body>
+</html>
