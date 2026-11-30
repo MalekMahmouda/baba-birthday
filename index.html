@@ -2,117 +2,196 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كل سنة وأنت طيب يا بابا 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل سنة وأنت طيب يا بابا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--g:#f5b82e;--p:#e8456b;--d:#2b1b4a;--c:#fff8ee}
+:root{
+  --night:#1a0536; --plum:#3b0a5c; --pink:#ff2e93; --hot:#ff5a5f; --orange:#ff9a3c; --sun:#ffd23f; --teal:#19e3d1; --cream:#fff1dc;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:var(--c);color:var(--d);line-height:1.8;overflow-x:hidden}
-canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;background:linear-gradient(160deg,#2b1b4a,#5b2a86 55%,#e8456b);color:#fff;position:relative;overflow:hidden}
-.hero small{letter-spacing:1px;opacity:.85;font-size:1.05rem}
-.hero h1{font-size:clamp(2.2rem,9vw,4.2rem);line-height:1.3;margin:10px 0;text-shadow:0 4px 20px rgba(0,0,0,.35)}
-.hero h1 span{color:var(--g)}
-.hero p{max-width:520px;font-size:1.15rem;opacity:.95}
-.age{display:inline-block;margin:14px 0;background:var(--g);color:var(--d);font-weight:800;font-size:1.3rem;padding:6px 22px;border-radius:40px;box-shadow:0 6px 0 #c48d10}
-.btn{display:inline-block;margin-top:22px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1.1rem;padding:12px 30px;border-radius:40px;background:#fff;color:var(--p);box-shadow:0 6px 0 rgba(0,0,0,.2);text-decoration:none;transition:transform .15s}
-.btn:active{transform:translateY(4px)}
-.hero>*:not(.balloon){position:relative;z-index:2}
-.balloon{z-index:1;position:absolute;bottom:-140px;width:56px;height:70px;border-radius:50% 50% 48% 48%;opacity:.9;animation:up linear infinite}
-.balloon:after{content:"";position:absolute;top:100%;left:50%;width:1px;height:60px;background:rgba(255,255,255,.6)}
-@keyframes up{to{transform:translateY(-130vh) rotate(8deg)}}
-section{padding:64px 20px;max-width:880px;margin:auto;text-align:center}
-h2{font-size:clamp(1.6rem,6vw,2.3rem);margin-bottom:8px;color:var(--p)}
-.sub{opacity:.75;margin-bottom:28px}
-.cake{position:relative;width:220px;margin:30px auto 10px;cursor:pointer;user-select:none}
-.tier{margin:auto;border-radius:14px 14px 6px 6px;position:relative}
-.t1{width:100%;height:78px;background:#7a3b1e}
-.t2{width:76%;height:66px;background:#e8456b}
-.t3{width:52%;height:54px;background:#f5b82e}
-.tier:before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background:#fff;border-radius:14px 14px 40% 40%}
-.plate{width:130%;margin:0 -15%;height:14px;background:#d9d2e0;border-radius:50%}
-.candle{width:10px;height:34px;background:repeating-linear-gradient(#fff 0 6px,#e8456b 6px 12px);margin:auto;border-radius:3px;position:relative}
-.flame{position:absolute;top:-24px;left:50%;margin-left:-8px;width:16px;height:24px;background:radial-gradient(#fff 15%,#ffd54a 45%,#ff8a00);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:fl .25s infinite alternate;transform-origin:bottom}
-@keyframes fl{to{transform:scale(1.1,.92) rotate(-4deg)}}
-.out .flame{display:none}
-.out .candle:after{content:"";position:absolute;top:-30px;left:2px;width:6px;height:26px;background:rgba(150,150,150,.4);border-radius:50%;animation:sm 2s forwards}
-@keyframes sm{to{transform:translateY(-40px);opacity:0}}
-.hint{font-size:.95rem;opacity:.7}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border-radius:20px;padding:24px 18px;box-shadow:0 8px 24px rgba(43,27,74,.1);border-top:5px solid var(--g)}
-.card b{display:block;font-size:2rem}
-.card h3{margin:6px 0;color:var(--d)}
-.card p{opacity:.85}
-.wish{background:var(--d);color:#fff;max-width:100%}
-.wish h2{color:var(--g)}
-#wishText{min-height:96px;font-size:1.3rem;max-width:560px;margin:10px auto;display:flex;align-items:center;justify-content:center}
-.wish .btn{background:var(--g);color:var(--d)}
-footer{text-align:center;padding:48px 20px 64px;background:linear-gradient(#fff8ee,#ffe3ec)}
-footer .big{font-size:1.5rem;font-weight:700;color:var(--p)}
-.reveal{opacity:0;transform:translateY(24px);transition:.7s}
-.reveal.in{opacity:1;transform:none}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--night);color:var(--cream);overflow-x:hidden;line-height:1.7}
+.display{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;line-height:1.05}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(180deg,#14032b 0%,#4a0f6b 30%,#c8277f 58%,#ff6b4a 78%,#ffb347 100%);overflow:hidden;padding:0 20px 0}
+.hero::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 4px);pointer-events:none;z-index:5}
+.tag{position:absolute;top:18px;right:18px;left:18px;display:flex;justify-content:space-between;z-index:6;
+  font-weight:900;font-size:12px;letter-spacing:.08em;color:var(--cream);text-transform:uppercase}
+.tag span{border:2px solid var(--cream);padding:2px 10px;border-radius:2px;background:rgba(26,5,54,.35)}
+.sun{position:absolute;left:50%;bottom:21%;width:min(78vw,430px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(180deg,var(--sun) 0%,var(--orange) 45%,var(--pink) 100%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 62%,transparent 62% 66%,#000 66% 76%,transparent 76% 81%,#000 81% 88%,transparent 88% 94%,#000 94%);
+  mask:linear-gradient(180deg,#000 0 60%,transparent 60% 64%,#000 64% 73%,transparent 73% 78%,#000 78% 85%,transparent 85% 91%,#000 91% 100%);
+  box-shadow:0 0 120px 20px rgba(255,90,95,.45)}
+.sea{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#2a0a4d,#12022a);z-index:2}
+.sea::before{content:"";position:absolute;left:50%;top:0;width:min(60vw,320px);height:100%;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,rgba(255,154,60,.85) 0 3px,transparent 3px 10px);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);opacity:.7}
+.palm{position:absolute;bottom:0;z-index:3;fill:#0d0120}
+.palm.l{left:-30px;height:78%;}
+.palm.r{right:-40px;height:62%;transform:scaleX(-1)}
+.hero-copy{position:relative;z-index:4;text-align:center;margin-bottom:34vh;padding-top:90px}
+.kicker{display:inline-block;font-weight:900;font-size:14px;letter-spacing:.12em;background:var(--teal);color:#06231f;padding:3px 14px;transform:rotate(-2deg);margin-bottom:14px}
+h1{font-size:clamp(54px,15vw,150px);color:var(--cream);
+  text-shadow:4px 4px 0 var(--pink),8px 8px 0 rgba(26,5,54,.8)}
+h1 em{font-style:normal;color:var(--sun);display:block;text-shadow:4px 4px 0 var(--hot),8px 8px 0 rgba(26,5,54,.8)}
+.loading{position:absolute;z-index:6;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:13px;color:var(--cream)}
+.bar{flex:1;height:8px;background:rgba(255,241,220,.2);border-radius:0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);animation:load 3.2s cubic-bezier(.6,.1,.2,1) .4s forwards}
+@keyframes load{to{width:100%}}
+
+/* SECTIONS */
+section{padding:72px 20px;position:relative}
+.wrap{max-width:980px;margin:0 auto}
+.label{font-weight:900;font-size:13px;letter-spacing:.14em;color:var(--teal);margin-bottom:6px}
+h2{font-size:clamp(38px,8vw,64px);margin-bottom:28px;text-shadow:3px 3px 0 var(--pink)}
+
+.missions{background:linear-gradient(180deg,#12022a,#2a0a4d)}
+.mission{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:2px dashed rgba(255,241,220,.2)}
+.mission:last-child{border:0}
+.num{font-family:'Lalezar';font-size:46px;line-height:1;color:var(--orange);min-width:52px;text-shadow:2px 2px 0 var(--night)}
+.mission h3{font-size:22px;font-weight:900;color:var(--sun)}
+.mission p{opacity:.88}
+.done{margin-inline-start:auto;font-weight:900;font-size:12px;border:2px solid var(--teal);color:var(--teal);padding:1px 8px;white-space:nowrap;align-self:center;transform:rotate(3deg)}
+
+.stats{background:var(--cream);color:var(--night);clip-path:polygon(0 4%,100% 0,100% 96%,0 100%);padding:110px 20px}
+.stats h2{text-shadow:3px 3px 0 var(--orange);color:var(--night)}
+.stat{margin-bottom:20px}
+.stat b{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin-bottom:4px}
+.meter{height:20px;background:#ead7bd;border:3px solid var(--night);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;right:0;width:0;background:linear-gradient(90deg,var(--pink),var(--orange));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.meter.go i{width:var(--w)}
+.stat small{display:block;opacity:.7;font-size:14px;margin-top:2px}
+
+.finale{background:linear-gradient(180deg,#12022a 0%,#5a1070 55%,#c8277f 100%);text-align:center;padding-bottom:110px}
+.finale p.big{font-size:clamp(20px,4.5vw,28px);max-width:620px;margin:0 auto 30px}
+button{font-family:'Lalezar',sans-serif;font-size:30px;padding:12px 38px 8px;border:4px solid var(--night);background:var(--sun);color:var(--night);
+  cursor:pointer;box-shadow:6px 6px 0 var(--pink);transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--pink)}
+#result{min-height:120px;margin-top:34px}
+.passed{display:none;font-family:'Lalezar';font-size:clamp(46px,12vw,110px);color:var(--sun);text-shadow:4px 4px 0 var(--hot),8px 8px 0 var(--night);transform:rotate(-3deg)}
+.passed.show{display:block;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.sub{display:none;margin-top:10px;font-weight:700;font-size:20px}
+.sub.show{display:block}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-3deg);opacity:1}}
+footer{background:#12022a;text-align:center;padding:30px 20px 40px;font-weight:700;border-top:4px solid var(--pink)}
+footer span{color:var(--sun)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+.hero-copy{perspective:900px}
+.hero-copy h1{transform:rotateX(calc(var(--py,0)*-6deg)) rotateY(calc(var(--px,0)*8deg));transition:transform .15s linear;transform-style:preserve-3d}
+.sun{transform:translateX(-50%) translate(calc(var(--px,0)*-14px),calc(var(--sy,0)*60px + var(--py,0)*-8px))}
+.palm{transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+.palm.r{animation-name:swayr;animation-duration:9s}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
+@keyframes swayr{from{transform:scaleX(-1) rotate(-1.4deg)}to{transform:scaleX(-1) rotate(1.2deg)}}
+.rv{opacity:0;transform:translateY(34px) rotate(var(--r,0deg));transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ticker{background:var(--sun);color:var(--night);border-block:4px solid var(--night);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:-14px -10px;position:relative;z-index:7}
+.ticker div{display:inline-block;padding:6px 0;font-family:'Lalezar';font-size:26px;animation:tick 22s linear infinite}
+.ticker b{color:var(--hot);margin:0 18px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.mission{transition:transform .25s}
+.mission:hover{transform:translateX(-8px)}
+button:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.bar i{animation-duration:.01s}*{scroll-behavior:auto}.palm,.ticker div{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<canvas id="cf"></canvas>
-<header class="hero" id="top">
-  <small>🎉 النهارده يوم مميز 🎉</small>
-  <h1>كل سنة وأنت طيب<br><span>يا بابا</span></h1>
-  <p>يا أحلى أب في الدنيا، يوم ميلادك مش مجرد تاريخ، ده يوم نشكر فيه ربنا إنك في حياتنا.</p>
-  <button class="btn" id="party">🎊 ابدأ الاحتفال</button>
-  <a class="btn" href="#cake" style="margin-inline-start:10px">🎂 التورتة</a>
+
+<header class="hero">
+  <div class="tag"><span>حفلة خاصة</span><span>٣٠ نوفمبر</span></div>
+  <div class="sun"></div>
+  <svg class="palm l" viewBox="0 0 200 400" aria-hidden="true"><path d="M92 400C96 300 100 220 118 130l14 2C118 220 118 300 120 400z"/><path d="M122 130C90 90 40 90 4 130c40-18 70-8 110 8zM122 130C100 70 60 40 20 40c40 10 70 40 96 92zM124 128C130 70 120 30 96 0c14 40 8 80-4 130zM126 130c30-50 70-70 110-70-40 8-70 30-100 76zM128 134c40-30 80-30 112 0-36-8-72-4-106 12z"/></svg>
+  <svg class="palm r" viewBox="0 0 200 400" aria-hidden="true"><path d="M92 400C96 300 100 220 118 130l14 2C118 220 118 300 120 400z"/><path d="M122 130C90 90 40 90 4 130c40-18 70-8 110 8zM122 130C100 70 60 40 20 40c40 10 70 40 96 92zM124 128C130 70 120 30 96 0c14 40 8 80-4 130zM126 130c30-50 70-70 110-70-40 8-70 30-100 76zM128 134c40-30 80-30 112 0-36-8-72-4-106 12z"/></svg>
+  <div class="sea"></div>
+  <div class="hero-copy">
+    <span class="kicker">المهمة الأخيرة النهارده</span>
+    <h1 class="display">كل سنة<em>وأنت طيب يا بابا</em></h1>
+  </div>
+  <div class="loading"><span>جاري تحميل اليوم</span><div class="bar"><i></i></div></div>
 </header>
 
-<section id="cake" class="reveal">
-  <h2>اطفي الشمعة واتمنى أمنية 🕯️</h2>
-  <p class="sub">دوس على التورتة</p>
-  <div class="cake" id="cakeBox" role="button" aria-label="اطفي الشمعة">
-    <div class="candle"><div class="flame"></div></div>
-    <div class="tier t3"></div><div class="tier t2"></div><div class="tier t1"></div>
-    <div class="plate"></div>
-  </div>
-  <p class="hint" id="cakeHint">الشمعة منورة... انفخ عليها! 💨</p>
-</section>
+<div class="ticker" aria-hidden="true"><div>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b>كل سنة وأنت طيب يا بابا<b>★</b></div></div>
 
-<section class="reveal">
-  <h2>ليه أنت أحلى بابا؟ 💛</h2>
-  <p class="sub">شوية من الحاجات اللي بنحبها فيك</p>
-  <div class="grid">
-    <div class="card"><b>🛠️</b><h3>شغلك وتعبك</h3><p>بتتعب وتشقى عشان نكون مرتاحين، وعمرك ما اشتكيت.</p></div>
-    <div class="card"><b>💪</b><h3>قوتك</h3><p>قوي بجسمك وبقلبك، وبتشيل الهم عننا كأنه ريشة، ماشاء الله عليك.</p></div>
-    <div class="card"><b>🤝</b><h3>سندنا</h3><p>في أي وقت بتلاقيك جنبنا، ودايمًا عندك الكلمة اللي تطمن.</p></div>
-    <div class="card"><b>😄</b><h3>روحك الحلوة</h3><p>ضحكتك بتنور البيت، وبتخلّي أصعب يوم يعدّي.</p></div>
+<section class="missions">
+  <div class="wrap">
+    <div class="label">قائمة المهام</div>
+    <h2 class="display">مهام النهارده</h2>
+
+    <div class="mission rv"><div class="num">١</div><div><h3>اقعد وارتاح</h3><p>اليوم ده مفيهوش مواقع ولا مقاسات ولا مكالمات شغل. أي حاجة تتطلب مهندس تستنى لبكرة.</p></div><div class="done">تمت</div></div>
+    <div class="mission rv"><div class="num">٢</div><div><h3>التمرين مأجّل ساعة</h3><p>الحديد مش هيهرب. اشرب قهوتك الأول وكمّل الكيكة، وبعدين نشوف.</p></div><div class="done">تمت</div></div>
+    <div class="mission rv"><div class="num">٣</div><div><h3>استقبل الدعوات</h3><p>اللي هيتصل هيتصل، واللي نسي هيعتذر. الرد بالنظر مقبول.</p></div><div class="done">تمت</div></div>
   </div>
 </section>
 
-<section class="wish reveal">
-  <h2>دعوة من القلب 🤲</h2>
-  <div id="wishText">ربنا يخليك لينا يا بابا ويديك الصحة والعافية.</div>
-  <button class="btn" id="wishBtn">✨ أمنية تانية</button>
+<section class="stats">
+  <div class="wrap">
+    <div class="label" style="color:#c8277f">ملف الشخصية</div>
+    <h2 class="display">بابا، الإحصائيات</h2>
+
+    <div class="stat rv"><b><span>الدقة في الشغل</span><span>١٠٠٪</span></b><div class="meter" style="--w:100%"><i></i></div><small>مهندس مدني. بيبني حاجات بتفضل واقفة.</small></div>
+    <div class="stat rv"><b><span>القوة</span><span>٩٥٪</span></b><div class="meter" style="--w:95%"><i></i></div><small>الجيم مش هواية عنده، ده التزام.</small></div>
+    <div class="stat rv"><b><span>الصبر علينا</span><span>٩٠٪</span></b><div class="meter" style="--w:90%"><i></i></div><small>لسه بيتحمّل، وإحنا ممتنين.</small></div>
+    <div class="stat rv"><b><span>الظهر لما نحتاجه</span><span>١٠٠٪</span></b><div class="meter" style="--w:100%"><i></i></div><small>موجود دايماً، من غير ما نطلب.</small></div>
+  </div>
 </section>
 
-<footer class="reveal">
-  <div class="big">كل سنة وأنت طيب يا أغلى بابا ❤️</div>
-  <p style="margin-top:8px">من ابنك مالك، بحبك أوي</p>
-</footer>
+<section class="finale">
+  <div class="wrap">
+    <div class="label">الجزء الأخير</div>
+    <h2 class="display">جاهز تطفي الشمعة؟</h2>
+    <p class="big rv">كل المهام خلصت. فاضل واحدة بس، وهي إنك تتمنى حاجة لنفسك المرة دي.</p>
+    <button id="go" class="display">ابدأ</button>
+    <div id="result">
+      <div class="passed" id="passed">اكتملت المهمة</div>
+      <div class="sub" id="sub">كل سنة وأنت طيب يا أحسن بابا</div>
+    </div>
+  </div>
+</section>
+
+<footer>من ابنك <span>مالك</span></footer>
+<canvas id="c"></canvas>
 
 <script>
-const cv=document.getElementById('cf'),cx=cv.getContext('2d');let W,H,ps=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
-const cols=['#f5b82e','#e8456b','#5b2a86','#2ec4b6','#ff8a00','#fff'];
-function burst(n=140){for(let i=0;i<n;i++)ps.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]});}
-(function loop(){cx.clearRect(0,0,W,H);ps=ps.filter(p=>p.y<H+30);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}requestAnimationFrame(loop)})();
-document.getElementById('party').onclick=()=>burst(220);
-setTimeout(()=>burst(160),500);
-const hero=document.getElementById('top');
-['#e8456b','#f5b82e','#2ec4b6','#ff8a00','#fff'].forEach((c,i)=>{for(let k=0;k<3;k++){const b=document.createElement('div');b.className='balloon';b.style.cssText=`background:${c};left:${(i*19+k*7+4)%94}%;animation-duration:${9+((i*3+k*5)%7)}s;animation-delay:${(i*1.7+k*2.3)%8}s`;hero.appendChild(b)}});
-const cake=document.getElementById('cakeBox'),hint=document.getElementById('cakeHint');
-cake.onclick=()=>{if(cake.classList.toggle('out')){hint.textContent='تمنّيت؟ ربنا يحققلك كل أمانيك يا بابا 🥳';burst(200)}else hint.textContent='الشمعة منورة... انفخ عليها! 💨'};
-const wishes=['ربنا يخليك لينا يا بابا ويديك الصحة والعافية.','ربنا يبارك في عمرك ويجعل أيامك كلها فرح وراحة بال.','أنت الأمان في حياتنا، ربنا يحفظك ويخليك فوق راسنا.','كل سنة وأنت بخير وسعادتك دايمًا في قلوبنا.','ربنا يرزقك من حيث لا تحتسب ويفرّح قلبك زي ما فرّحتنا.','عقبال مية سنة وأنت دايمًا بصحة وقوة وابتسامة.'];
-let wi=0;document.getElementById('wishBtn').onclick=()=>{wi=(wi+1)%wishes.length;document.getElementById('wishText').textContent=wishes[wi];burst(60)};
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+// meters fill when visible
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go')}})},{threshold:.4});
+document.querySelectorAll('.meter').forEach(function(m){io.observe(m)});
+
+// reveal
+var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';rv.observe(el)});
+// hero parallax
+var hero=document.querySelector('.hero');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  addEventListener('scroll',function(){hero.style.setProperty('--sy',Math.min(1,scrollY/innerHeight).toFixed(3))},{passive:true});
+}
+// confetti
+var cv=document.getElementById('c'),cx=cv.getContext('2d'),P=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+var cols=['#ff2e93','#ff9a3c','#ffd23f','#19e3d1','#fff1dc'];
+function burst(){
+  for(var i=0;i<160;i++){P.push({x:innerWidth/2,y:innerHeight*0.6,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,s:Math.random()*8+4,r:Math.random()*6,c:cols[i%cols.length],l:120+Math.random()*60})}
+  if(!run){run=true;tick()}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(function(p){return p.l>0});
+  P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  if(P.length){requestAnimationFrame(tick)}else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+document.getElementById('go').addEventListener('click',function(){
+  document.getElementById('passed').classList.add('show');
+  document.getElementById('sub').classList.add('show');
+  burst();setTimeout(burst,350);
+});
 </script>
 </body>
 </html>
