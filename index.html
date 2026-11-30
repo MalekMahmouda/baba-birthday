@@ -12,8 +12,8 @@
   --night:#1a0536; --plum:#3b0a5c; --pink:#ff2e93; --hot:#ff5a5f; --orange:#ff9a3c; --sun:#ffd23f; --teal:#19e3d1; --cream:#fff1dc;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Cairo',system-ui,sans-serif;background:var(--night);color:var(--cream);overflow-x:hidden;line-height:1.7}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:'Cairo',system-ui,sans-serif;background:var(--night);color:var(--cream);overflow-x:hidden;line-height:1.7}
 .display{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;line-height:1.05}
 
 /* HERO */
@@ -41,7 +41,7 @@ body{font-family:'Cairo',system-ui,sans-serif;background:var(--night);color:var(
 h1{font-size:clamp(54px,15vw,150px);color:var(--cream);
   text-shadow:4px 4px 0 var(--pink),8px 8px 0 rgba(26,5,54,.8)}
 h1 em{font-style:normal;color:var(--sun);display:block;text-shadow:4px 4px 0 var(--hot),8px 8px 0 rgba(26,5,54,.8)}
-.loading{position:absolute;z-index:6;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:13px;color:var(--cream)}
+.loading{position:absolute;z-index:6;left:20px;right:20px;bottom:50px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:13px;color:var(--cream)}
 .bar{flex:1;height:8px;background:rgba(255,241,220,.2);border-radius:0;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--sun);animation:load 3.2s cubic-bezier(.6,.1,.2,1) .4s forwards}
 @keyframes load{to{width:100%}}
@@ -93,13 +93,14 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
 @keyframes swayr{from{transform:scaleX(-1) rotate(-1.4deg)}to{transform:scaleX(-1) rotate(1.2deg)}}
 .rv{opacity:0;transform:translateY(34px) rotate(var(--r,0deg));transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-.ticker{background:var(--sun);color:var(--night);border-block:4px solid var(--night);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:-14px -10px;position:relative;z-index:7}
+.ticker{background:var(--sun);color:var(--night);border-block:4px solid var(--night);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:-14px 0;position:relative;z-index:7}
 .ticker div{display:inline-block;padding:6px 0;font-family:'Lalezar';font-size:26px;animation:tick 22s linear infinite}
 .ticker b{color:var(--hot);margin:0 18px}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .mission{transition:transform .25s}
 .mission:hover{transform:translateX(-8px)}
 button:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
+@media (max-width:600px){.palm.l{height:50%;left:-70px}.palm.r{height:40%;right:-80px}.hero-copy{margin-bottom:30vh}}
 @media (prefers-reduced-motion:reduce){.bar i{animation-duration:.01s}*{scroll-behavior:auto}.palm,.ticker div{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
