@@ -217,7 +217,7 @@ function makeTarget(kind){
     pts=5;speed*=1.8;
   }
   const a=R(-.95,.95),dist=R(9,28);
-  g.position.set(Math.sin(a)*dist,-.5-Math.random()*.5,-Math.cos(a)*dist);
+  g.position.set(Math.sin(a)*dist,.9+Math.random()*.5,-Math.cos(a)*dist);
   g.userData={kind,pts,col:kind==='star'?0xffe27a:col,vy:speed,ph:Math.random()*6.28,sp:.5+Math.random()*.9,x0:g.position.x};
   g.traverse(o=>{o.userData.root=g});
   scene.add(g);targets.push(g);return g;
